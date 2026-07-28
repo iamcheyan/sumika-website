@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sumika Shell is a ready-to-use, keyboard-first desktop for Hyprland.">
+  <meta name="theme-color" content="#111315">
+  <title>Sumika Shell | Your desktop, your home.</title>
+  <style>
+    :root {
+      --bg: #101214;
+      --surface: #171a1d;
+      --surface-2: #202428;
+      --surface-3: #2a2f34;
+      --text: #f1f3f2;
+      --muted: #a6adae;
+      --dim: #737c7e;
+      --line: #3a4143;
+      --accent: #72f29a;
+      --accent-2: #65dce6;
+      --warm: #f2c879;
+      --max: 1180px;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line);
+      background: rgba(16,18,20,.96); backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 760; letter-spacing: .01em; }
+    .mark { width: 27px; height: 27px; display: grid; place-items: center; border: 2px solid var(--accent); color: var(--accent); font-family: ui-monospace, monospace; font-size: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang {
+      border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 8px 10px; cursor: pointer;
+    }
+    .lang:hover { border-color: var(--accent-2); }
+    .hero { padding: 92px 0 72px; }
+    .eyebrow { color: var(--accent); font: 700 13px/1 ui-monospace, SFMono-Regular, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 880px; margin: 18px 0 22px; font-size: clamp(44px, 7vw, 86px); line-height: 1.02; letter-spacing: -.055em; }
+    .hero-copy { max-width: 660px; color: var(--muted); font-size: clamp(18px, 2.1vw, 23px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; padding: 0 19px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); cursor: pointer; font-weight: 700; }
+    .button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: #0b1710; }
+    .button.ghost { background: transparent; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; color: var(--dim); font: 13px ui-monospace, SFMono-Regular, monospace; }
+    .visual {
+      position: relative; overflow: hidden; min-height: 480px; margin-top: 64px; border: 1px solid var(--line); border-radius: var(--radius); background: #080a0b;
+    }
+    .placeholder { display: grid; place-items: center; color: var(--dim); background: #111518; font: 14px ui-monospace, SFMono-Regular, monospace; }
+    .placeholder span { border: 1px dashed #566163; padding: 12px 16px; }
+    .hero-shot { position: absolute; inset: 24px; min-height: 432px; }
+    .shot-bar { position: absolute; top: 0; left: 0; right: 0; height: 34px; display: flex; align-items: center; gap: 9px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); font: 12px ui-monospace, monospace; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .mock-overview { position: absolute; left: 8%; right: 8%; top: 76px; bottom: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px; border: 1px solid #566163; border-radius: 10px; background: #0d1011; }
+    .mock-window { min-height: 120px; border: 1px solid #414b4d; background: #202526; }
+    .mock-window.active { border: 2px solid var(--accent); }
+    .mock-window::before { content: ""; display: block; height: 17px; border-bottom: 1px solid #414b4d; background: #2c3335; }
+    .mock-window::after { content: ""; display: block; width: 45%; height: 8px; margin: 32px auto; background: #687375; box-shadow: 0 18px 0 #434d4f; }
+    section { padding: 94px 0 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    h2 { margin-bottom: 0; font-size: clamp(30px, 4vw, 50px); letter-spacing: -.04em; line-height: 1.05; }
+    .section-head p { max-width: 410px; margin-bottom: 3px; color: var(--muted); }
+    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; margin-top: 28px; }
+    .copy-panel { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .copy-panel h3 { font-size: 23px; }
+    .copy-panel p { color: var(--muted); }
+    .key-list { display: grid; gap: 10px; margin-top: 26px; }
+    .key-row { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+    kbd { min-width: 76px; padding: 6px 9px; border: 1px solid #566163; border-bottom-width: 3px; border-radius: 5px; background: var(--surface-3); color: var(--text); text-align: center; font: 700 13px ui-monospace, monospace; }
+    .feature-shot { min-height: 380px; }
+    .launcher-mock { position: absolute; inset: 12% 14%; border: 1px solid #566163; border-radius: 11px; background: #0b0d0e; padding: 20px; }
+    .search-line { height: 46px; padding: 12px 16px; border: 1px solid var(--accent-2); border-radius: 7px; color: var(--muted); font: 14px ui-monospace, monospace; }
+    .result { display: flex; align-items: center; gap: 14px; padding: 17px 8px; border-bottom: 1px solid #303739; color: var(--muted); }
+    .result strong { color: var(--text); }
+    .result b { width: 30px; height: 30px; display: grid; place-items: center; background: var(--surface-3); color: var(--accent); }
+    .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .module { min-height: 190px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .2s, transform .2s; }
+    .module:hover { border-color: var(--accent-2); transform: translateY(-3px); }
+    .module-icon { color: var(--accent-2); font: 24px ui-monospace, monospace; }
+    .module h3 { margin: 20px 0 8px; font-size: 20px; }
+    .module p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .ready-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 28px; border: 1px solid var(--line); background: var(--line); }
+    .ready-item { min-height: 150px; padding: 20px; background: var(--surface); }
+    .ready-item strong { display: block; margin-bottom: 8px; }
+    .ready-item span { color: var(--muted); font-size: 14px; }
+    .architecture { margin-top: 28px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: #0c0f10; text-align: center; }
+    .arch-box { display: inline-flex; min-width: 220px; justify-content: center; padding: 17px 25px; border: 1px solid var(--accent); color: var(--accent); font: 700 15px ui-monospace, monospace; }
+    .arch-arrow { margin: 12px; color: var(--dim); }
+    .arch-modules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+    .arch-modules span { padding: 12px 5px; border: 1px solid var(--line); color: var(--muted); font: 12px ui-monospace, monospace; }
+    .install { margin-bottom: 100px; }
+    .install-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .code { margin: 0; padding: 18px; overflow: auto; border: 1px solid #455052; background: #0b0e0f; color: var(--accent); font: 14px/1.7 ui-monospace, monospace; }
+    .requirements { color: var(--muted); }
+    .requirements li { margin: 9px 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: 14px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); }
+    .fade { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    .fade.show { opacity: 1; transform: none; }
+    @media (max-width: 820px) {
+      .wrap { width: min(calc(100% - 28px), var(--max)); }
+      .nav-links { display: none; }
+      .hero { padding-top: 60px; }
+      .visual { min-height: 330px; }
+      .hero-shot { min-height: 282px; inset: 14px; }
+      .mock-overview { top: 55px; left: 5%; right: 5%; bottom: 15px; padding: 10px; gap: 7px; }
+      .mock-window { min-height: 76px; }
+      .split, .install-panel { grid-template-columns: 1fr; }
+      .module-grid { grid-template-columns: repeat(2, 1fr); }
+      .ready-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-modules { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 500px) {
+      h1 { font-size: 46px; }
+      .module-grid, .ready-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 15px; }
+      .arch-modules { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="mark">S</span><span>Sumika Shell</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview" data-i18n="nav.overview">Overview</a>
+        <a href="#launcher" data-i18n="nav.launcher">Launcher</a>
+        <a href="#modules" data-i18n="nav.modules">Modules</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+      </nav>
+      <div class="nav-actions"><button class="lang" id="langButton" type="button" aria-label="Change language">EN</button></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap fade">
+      <div class="eyebrow">Hyprland / Quickshell</div>
+      <h1 data-i18n="hero.title">Your desktop, your home.</h1>
+      <p class="hero-copy" data-i18n="hero.copy">A ready-to-use, keyboard-first desktop for Hyprland. Start with a calm workspace, then add the tools that fit your workflow.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#install" data-i18n="hero.install">Get started</a>
+        <a class="button ghost" href="https://github.com/iamcheyan/oh-my-desktop" data-i18n="hero.github">View on GitHub</a>
+      </div>
+      <div class="hero-meta"><span>Wayland</span><span>Hyprland</span><span>Quickshell</span><span>Linux</span></div>
+      <div class="visual" aria-label="Sumika desktop screenshot placeholder">
+        <div class="placeholder hero-shot"><span data-i18n="placeholder.hero">Replace with desktop screenshot or video</span></div>
+        <div class="shot-bar"><span class="dot"></span><span>sumika-shell / overview</span></div>
+        <div class="mock-overview" aria-hidden="true"><div class="mock-window active"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div></div>
+      </div>
+    </section>
+
+    <section id="overview" class="wrap fade">
+      <div class="section-head"><h2 data-i18n="overview.title">A better way to see your work.</h2><p data-i18n="overview.copy">The important windows are always one key away, without learning a complicated desktop.</p></div>
+      <div class="split">
+        <div class="copy-panel"><h3 data-i18n="overview.heading">Overview that feels natural.</h3><p data-i18n="overview.body">Press Win to see workspaces and windows. Hold Win and press Tab to move through the current display. Search, focus and launch without leaving the flow.</p><div class="key-list"><div class="key-row"><kbd>Win</kbd><span data-i18n="overview.key1">Open Overview</span></div><div class="key-row"><kbd>Win + Tab</kbd><span data-i18n="overview.key2">Switch focus</span></div><div class="key-row"><kbd>Esc</kbd><span data-i18n="overview.key3">Return to work</span></div></div></div>
+        <div class="visual feature-shot"><div class="placeholder" style="position:absolute;inset:0"><span data-i18n="placeholder.overview">Replace with Overview screenshot</span></div></div>
+      </div>
+    </section>
+
+    <section id="launcher" class="wrap fade">
+      <div class="section-head"><h2 data-i18n="launcher.title">Open anything. Stay focused.</h2><p data-i18n="launcher.copy">A fast launcher for applications, commands and the next place you need to be.</p></div>
+      <div class="split">
+        <div class="visual feature-shot"><div class="placeholder" style="position:absolute;inset:0"><span data-i18n="placeholder.launcher">Replace with Launcher screenshot</span></div></div>
+        <div class="copy-panel"><h3 data-i18n="launcher.heading">One search, many actions.</h3><p data-i18n="launcher.body">Find applications, search windows and run terminal commands from one compact interface. It is quick enough to use for every small action.</p><div class="launcher-mock"><div class="search-line">⌕ &nbsp; git status</div><div class="result"><b>›</b><span><strong>Terminal command</strong><br>Run in a new workspace</span></div><div class="result"><b>□</b><span><strong>Files</strong><br>Open application</span></div><div class="result"><b>◈</b><span><strong>Window search</strong><br>Find an open window</span></div></div></div>
+      </div>
+    </section>
+
+    <section id="ready" class="wrap fade">
+      <div class="section-head"><h2 data-i18n="ready.title">Ready from the first boot.</h2><p data-i18n="ready.copy">The everyday desktop is already assembled. Install it once and start working.</p></div>
+      <div class="ready-grid"><div class="ready-item"><strong data-i18n="ready.item1.title">Complete topbar</strong><span data-i18n="ready.item1.copy">Network, audio, display, power and time in one place.</span></div><div class="ready-item"><strong data-i18n="ready.item2.title">Multi-display aware</strong><span data-i18n="ready.item2.copy">Workspaces stay clear across every connected display.</span></div><div class="ready-item"><strong data-i18n="ready.item3.title">Keyboard first</strong><span data-i18n="ready.item3.copy">Fast actions without hunting through menus.</span></div><div class="ready-item"><strong data-i18n="ready.item4.title">Theme ready</strong><span data-i18n="ready.item4.copy">One accent color across the desktop and its tools.</span></div></div>
+    </section>
+
+    <section id="modules" class="wrap fade">
+      <div class="section-head"><h2 data-i18n="modules.title">Add the tools you actually need.</h2><p data-i18n="modules.copy">Sumika keeps the core calm and lets useful capabilities arrive as independent modules.</p></div>
+      <div class="module-grid"><article class="module"><div class="module-icon">◌</div><h3 data-i18n="module.voice.title">Voice Input</h3><p data-i18n="module.voice.copy">Speak naturally and send the result to the application in focus.</p></article><article class="module"><div class="module-icon">⌗</div><h3 data-i18n="module.shot.title">Screenshot</h3><p data-i18n="module.shot.copy">Capture the current display quickly, or freeze a region for editing.</p></article><article class="module"><div class="module-icon">▣</div><h3 data-i18n="module.clip.title">Clipboard</h3><p data-i18n="module.clip.copy">Keep useful history close, including image-to-file-path pasting.</p></article><article class="module"><div class="module-icon">▱</div><h3 data-i18n="module.vm.title">Windows VM</h3><p data-i18n="module.vm.copy">Launch a Windows virtual machine when a workflow needs it.</p></article><article class="module"><div class="module-icon">✦</div><h3 data-i18n="module.theme.title">Themes</h3><p data-i18n="module.theme.copy">Change the look of the shell and supported applications together.</p></article><article class="module"><div class="module-icon">≡</div><h3 data-i18n="module.more.title">More modules</h3><p data-i18n="module.more.copy">Notifications, media, lockscreen and community extensions.</p></article></div>
+    </section>
+
+    <section id="architecture" class="wrap fade">
+      <div class="section-head"><h2 data-i18n="arch.title">A small core. Room to grow.</h2><p data-i18n="arch.copy">Core owns the desktop runtime and public services. Modules own the features.</p></div>
+      <div class="architecture"><div class="arch-box">Sumika Core</div><div class="arch-arrow">↓ Extension API · Services · Actions</div><div class="arch-modules"><span>Overview</span><span>Topbar</span><span>Workspace</span><span>Clock</span><span>Power</span><span>Voice</span><span>Screenshot</span><span>Clipboard</span><span>Windows VM</span><span>Community</span></div></div>
+    </section>
+
+    <section id="install" class="wrap install fade">
+      <div class="section-head"><h2 data-i18n="install.title">Start with Sumika.</h2><p data-i18n="install.copy">A simple installation for a complete Hyprland desktop.</p></div>
+      <div class="install-panel"><div><pre class="code">git clone https://github.com/iamcheyan/oh-my-desktop.git
+cd oh-my-desktop
+./Init.sh</pre><div class="hero-actions"><a class="button primary" href="https://github.com/iamcheyan/oh-my-desktop" data-i18n="install.github">Open repository</a><a class="button ghost" href="#modules" data-i18n="install.modules">Explore modules</a></div></div><div class="requirements"><h3 data-i18n="install.requirements">Requirements</h3><ul><li>Wayland session</li><li>Hyprland</li><li>Quickshell</li><li>Linux system with user services</li></ul><p data-i18n="install.note">Your configuration remains yours: Sumika provides a starting point, not a locked-in workflow.</p></div></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>© 2026 Sumika Shell · Your desktop, your home.</span><nav class="footer-links"><a href="https://github.com/iamcheyan/oh-my-desktop">GitHub</a><a href="#install" data-i18n="footer.install">Install</a><a href="#modules" data-i18n="footer.modules">Modules</a><a href="#architecture" data-i18n="footer.docs">Architecture</a></nav></div></footer>
+  <script>
+    const translations = {
+      en: { nav:{overview:'Overview',launcher:'Launcher',modules:'Modules',install:'Install'}, hero:{title:'Your desktop, your home.',copy:'A ready-to-use, keyboard-first desktop for Hyprland. Start with a calm workspace, then add the tools that fit your workflow.',install:'Get started',github:'View on GitHub'}, overview:{title:'A better way to see your work.',copy:'The important windows are always one key away, without learning a complicated desktop.',heading:'Overview that feels natural.',body:'Press Win to see workspaces and windows. Hold Win and press Tab to move through the current display. Search, focus and launch without leaving the flow.',key1:'Open Overview',key2:'Switch focus',key3:'Return to work'}, launcher:{title:'Open anything. Stay focused.',copy:'A fast launcher for applications, commands and the next place you need to be.',heading:'One search, many actions.',body:'Find applications, search windows and run terminal commands from one compact interface.'}, ready:{title:'Ready from the first boot.',copy:'The everyday desktop is already assembled. Install it once and start working.',item1:{title:'Complete topbar',copy:'Network, audio, display, power and time in one place.'},item2:{title:'Multi-display aware',copy:'Workspaces stay clear across every connected display.'},item3:{title:'Keyboard first',copy:'Fast actions without hunting through menus.'},item4:{title:'Theme ready',copy:'One accent color across the desktop and its tools.'}}, modules:{title:'Add the tools you actually need.',copy:'Sumika keeps the core calm and lets useful capabilities arrive as independent modules.'}, module:{voice:{title:'Voice Input',copy:'Speak naturally and send the result to the application in focus.'},shot:{title:'Screenshot',copy:'Capture the current display quickly, or freeze a region for editing.'},clip:{title:'Clipboard',copy:'Keep useful history close, including image-to-file-path pasting.'},vm:{title:'Windows VM',copy:'Launch a Windows virtual machine when a workflow needs it.'},theme:{title:'Themes',copy:'Change the look of the shell and supported applications together.'},more:{title:'More modules',copy:'Notifications, media, lockscreen and community extensions.'}},arch:{title:'A small core. Room to grow.',copy:'Core owns the desktop runtime and public services. Modules own the features.'},install:{title:'Start with Sumika.',copy:'A simple installation for a complete Hyprland desktop.',github:'Open repository',modules:'Explore modules',requirements:'Requirements',note:'Your configuration remains yours: Sumika provides a starting point, not a locked-in workflow.'},placeholder:{hero:'Replace with desktop screenshot or video',overview:'Replace with Overview screenshot',launcher:'Replace with Launcher screenshot'},footer:{install:'Install',modules:'Modules',docs:'Architecture'}},
+      zh: { nav:{overview:'Overview',launcher:'启动器',modules:'模块',install:'安装'}, hero:{title:'你的桌面，你的居所。',copy:'开箱即用、键盘优先的 Hyprland 桌面环境。先获得平静可靠的工作区，再按需加入适合你的工具。',install:'开始使用',github:'查看 GitHub'}, overview:{title:'更简单地看见你的工作。',copy:'重要的窗口永远只差一个按键，不需要学习复杂的桌面操作。',heading:'自然易懂的 Overview。',body:'按下 Win 查看工作区和窗口。按住 Win 再按 Tab，在当前显示器中快速切换。搜索、聚焦和启动都不需要离开当前流程。',key1:'打开 Overview',key2:'切换焦点',key3:'回到工作'}, launcher:{title:'打开任何东西，保持专注。',copy:'快速搜索应用、执行命令，并直接前往下一个工作位置。',heading:'一次搜索，多种操作。',body:'在一个紧凑的界面中搜索应用、窗口和终端命令。它足够快，可以处理每一个小动作。'}, ready:{title:'第一次启动就能使用。',copy:'日常桌面已经准备好。安装一次，立即开始工作。',item1:{title:'完整顶栏',copy:'网络、音频、显示器、电源和时间集中在一个位置。'},item2:{title:'多显示器支持',copy:'在所有连接的显示器之间清晰管理工作区。'},item3:{title:'键盘优先',copy:'无需在菜单中寻找，快捷完成常用操作。'},item4:{title:'主题支持',copy:'桌面和支持的应用统一使用主题强调色。'}}, modules:{title:'只添加你真正需要的工具。',copy:'Sumika 保持核心简洁，让实用能力以独立模块的形式加入。'},module:{voice:{title:'语音输入',copy:'自然说话，并把识别结果发送到当前应用。'},shot:{title:'截图工具',copy:'快速截取当前显示器，也可以冻结区域进行编辑。'},clip:{title:'剪贴板',copy:'随时访问历史内容，支持图片转换为文件路径。'},vm:{title:'Windows 虚拟机',copy:'需要 Windows 工作流时，快速启动虚拟机。'},theme:{title:'主题管理',copy:'统一切换桌面和支持应用的视觉风格。'},more:{title:'更多模块',copy:'通知、媒体、锁屏和社区扩展。'}},arch:{title:'保持核心小巧，持续扩展。',copy:'核心负责桌面运行时和公共服务，模块负责具体功能。'},install:{title:'从 Sumika 开始。',copy:'为完整 Hyprland 桌面准备的简单安装方式。',github:'打开仓库',modules:'浏览模块',requirements:'系统要求',note:'配置始终属于你。Sumika 提供起点，不会锁定你的工作方式。'},placeholder:{hero:'替换为桌面截图或视频',overview:'替换为 Overview 截图',launcher:'替换为启动器截图'},footer:{install:'安装',modules:'模块',docs:'架构'}},
+      ja: { nav:{overview:'Overview',launcher:'ランチャー',modules:'モジュール',install:'インストール'}, hero:{title:'あなたのデスクトップ、あなたの居場所。',copy:'Hyprland のための、すぐ使えるキーボード中心のデスクトップ。落ち着いたワークスペースから始め、必要なツールを追加できます。',install:'始める',github:'GitHubを見る'}, overview:{title:'仕事を、もっと分かりやすく。',copy:'複雑なデスクトップ操作を覚えなくても、大切なウィンドウへすぐにアクセスできます。',heading:'自然に使える Overview。',body:'Win でワークスペースとウィンドウを表示。Win を押しながら Tab で現在のディスプレイを切り替えます。流れを止めずに検索、フォーカス、起動できます。',key1:'Overviewを開く',key2:'フォーカスを切り替える',key3:'作業に戻る'}, launcher:{title:'何でも開いて、集中を保つ。',copy:'アプリ、コマンド、次の作業場所を素早く見つけるランチャー。',heading:'ひとつの検索、多くの操作。',body:'コンパクトな画面からアプリ、ウィンドウ、ターミナルコマンドを検索できます。'}, ready:{title:'最初の起動から使える。',copy:'毎日のデスクトップはすでに組み立て済み。一度インストールすれば作業を始められます。',item1:{title:'完成されたトップバー',copy:'ネットワーク、音声、ディスプレイ、電源、時刻を一か所に。'},item2:{title:'マルチディスプレイ対応',copy:'接続されたすべての画面でワークスペースを整理。'},item3:{title:'キーボード中心',copy:'メニューを探さず、よく使う操作をすばやく実行。'},item4:{title:'テーマ対応',copy:'デスクトップと対応アプリのアクセント色を統一。'}}, modules:{title:'必要なツールだけを追加。',copy:'Sumika はコアを静かに保ち、機能を独立したモジュールとして追加します。'},module:{voice:{title:'音声入力',copy:'自然に話し、認識結果を現在のアプリへ送信。'},shot:{title:'スクリーンショット',copy:'現在のディスプレイを素早く撮影し、範囲を編集。'},clip:{title:'クリップボード',copy:'履歴にすぐアクセス。画像をファイルパスとして貼り付け可能。'},vm:{title:'Windows VM',copy:'Windows が必要な作業のために仮想マシンを起動。'},theme:{title:'テーマ',copy:'デスクトップと対応アプリの見た目をまとめて変更。'},more:{title:'その他のモジュール',copy:'通知、メディア、ロックスクリーン、コミュニティ拡張。'}},arch:{title:'小さなコア、広がる可能性。',copy:'コアはランタイムと共通サービスを担当し、モジュールが機能を担当します。'},install:{title:'Sumika を始める。',copy:'完全な Hyprland デスクトップのためのシンプルなインストール。',github:'リポジトリを開く',modules:'モジュールを見る',requirements:'必要環境',note:'設定はあなたのもの。Sumika は出発点を提供し、ワークフローを縛りません。'},placeholder:{hero:'デスクトップのスクリーンショットまたは動画に置き換え',overview:'Overviewのスクリーンショットに置き換え',launcher:'ランチャーのスクリーンショットに置き換え'},footer:{install:'インストール',modules:'モジュール',docs:'アーキテクチャ'}}
+    };
+    let language = localStorage.getItem('sumika-language') || 'en';
+    function get(obj, path) { return path.split('.').reduce((v, k) => v && v[k], obj); }
+    function renderLanguage() {
+      const dict = translations[language];
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-i18n]').forEach(el => { const value = get(dict, el.dataset.i18n); if (value) el.textContent = value; });
+      document.getElementById('langButton').textContent = language === 'en' ? '中文' : language === 'zh' ? '日本語' : 'EN';
+    }
+    document.getElementById('langButton').addEventListener('click', () => { language = language === 'en' ? 'zh' : language === 'zh' ? 'ja' : 'en'; localStorage.setItem('sumika-language', language); renderLanguage(); });
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('show')), { threshold: .12 });
+    document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+    renderLanguage();
+  </script>
+</body>
+</html>

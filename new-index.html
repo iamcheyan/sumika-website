@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sumika Shell is a ready-to-use, keyboard-first desktop for Hyprland.">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <title>Sumika Shell | Your desktop, your home.</title>
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --ink: #0a0a0a;
+      --muted: rgb(126, 127, 149);
+      --chip: rgb(238, 240, 241);
+      --chip-hover: rgb(228, 231, 233);
+      --card: rgb(238, 240, 241);
+      --skel: rgb(232, 234, 236);
+      --panel: #e3e4e5;
+      --cmp-frame: #e8e2d6;
+      --hairline: rgba(10, 10, 10, .1);
+      --border: rgba(10, 10, 10, .08);
+      --label: rgba(10, 10, 10, .42);
+      --kbd-bg: rgba(10, 10, 10, .06);
+      --kbd-ink: rgba(10, 10, 10, .6);
+      --hover: rgba(10, 10, 10, .035);
+      --ring: rgba(10, 10, 10, .12);
+      --dot: rgba(10, 10, 10, .28);
+      --active: rgb(238, 240, 241);
+      --agent-hover: rgba(255, 255, 255, .4);
+      --agent-active: rgba(255, 255, 255, .65);
+      --agent-shadow: rgba(10, 10, 10, .05);
+      --switch-active: #ffffff;
+      --accent: #3fbf6f;
+    }
+    html.dark {
+      --paper: #0d0d0f;
+      --surface: #1a1a1e;
+      --ink: #ececef;
+      --muted: rgb(150, 152, 172);
+      --chip: #1d1d22;
+      --chip-hover: #26262b;
+      --card: #161619;
+      --skel: #1d1d21;
+      --panel: #151517;
+      --cmp-frame: #262019;
+      --hairline: rgba(255, 255, 255, .12);
+      --border: rgba(255, 255, 255, .1);
+      --label: rgba(255, 255, 255, .45);
+      --kbd-bg: rgba(255, 255, 255, .08);
+      --kbd-ink: rgba(255, 255, 255, .62);
+      --hover: rgba(255, 255, 255, .06);
+      --ring: rgba(255, 255, 255, .16);
+      --dot: rgba(255, 255, 255, .32);
+      --active: #202024;
+      --agent-hover: rgba(255, 255, 255, .04);
+      --agent-active: rgba(255, 255, 255, .07);
+      --agent-shadow: rgba(0, 0, 0, .3);
+      --switch-active: #2e2e34;
+      --accent: #72f29a;
+    }
+    :root { font-family: Inter, sans-serif; }
+    @supports (font-variation-settings: normal) { :root { font-family: InterVariable, sans-serif; } }
+    html, body { background-color: var(--paper); color: var(--ink); }
+    body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .bg-ink { background-color: var(--ink); }
+    .text-paper { color: var(--paper); }
+    .bg-chip { background-color: var(--chip); }
+    .bg-card { background-color: var(--card); }
+    .bg-panel { background-color: var(--panel); }
+    .border-hair { border-color: var(--hairline); }
+    .border-app { border-color: var(--border); }
+    .tracking-tightish { letter-spacing: -0.011em; }
+
+    /* Brand mark */
+    .mark {
+      width: 96px; height: 96px; display: grid; place-items: center;
+      border: 3px solid var(--accent); color: var(--accent);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 40px; font-weight: 600; border-radius: 22px;
+      background: var(--surface);
+    }
+
+    /* CTA buttons */
+    .btn-ink {
+      display: inline-flex; height: 40px; align-items: center; gap: 8px;
+      padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--paper);
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px;
+      font-weight: 500; letter-spacing: -0.01em; transition: opacity .15s ease; cursor: pointer;
+    }
+    .btn-ink:hover { opacity: .9; }
+    .btn-chip {
+      display: inline-flex; height: 40px; align-items: center; justify-content: center; gap: 6px;
+      padding: 0 18px; border-radius: 999px; background: var(--chip); color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px;
+      font-weight: 500; letter-spacing: -0.01em; transition: background-color .15s ease; cursor: pointer;
+    }
+    .btn-chip:hover { background: var(--chip-hover); }
+
+    /* Screenshot carousel */
+    .shot {
+      position: relative; width: 100%; aspect-ratio: 12 / 7; overflow: hidden;
+      border-radius: 16px; background: var(--card);
+      box-shadow: 0 1px rgba(10,10,10,.04), 0 30px 60px -30px rgba(10,10,10,.25);
+    }
+    html.dark .shot { background: #161619; }
+    .shot-track { position: absolute; inset: 0; }
+    .shot-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: grid; place-items: center; opacity: 0; transform: scale(1.012);
+      transition: opacity .7s ease, transform .7s ease; pointer-events: none;
+      background: var(--panel);
+    }
+    .shot-slide.is-active { opacity: 1; transform: scale(1); pointer-events: auto; }
+    .shot-nav {
+      position: absolute; top: 50%; z-index: 4; width: 36px; height: 36px; margin-top: -18px;
+      border: 0; border-radius: 999px; background: rgba(255,255,255,.9); color: #0a0a0a;
+      display: grid; place-items: center; cursor: pointer; opacity: 0;
+      box-shadow: 0 1px rgba(10,10,10,.06), 0 6px 18px -6px rgba(10,10,10,.22);
+      backdrop-filter: blur(8px); transition: opacity .2s ease, transform .15s ease, background-color .15s ease;
+    }
+    html.dark .shot-nav { background: rgba(26,26,30,.9); color: #ececef; }
+    .shot:hover .shot-nav, .shot:focus-within .shot-nav { opacity: 1; }
+    .shot-nav:hover { background: #fff; }
+    html.dark .shot-nav:hover { background: #1a1a1e; }
+    .shot-nav:active { transform: scale(.94); }
+    .shot-prev { left: 12px; }
+    .shot-next { right: 12px; }
+    .shot-nav svg { width: 16px; height: 16px; }
+    .shot-dots {
+      position: absolute; left: 50%; bottom: 12px; transform: translate(-50%); z-index: 5;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px;
+      border-radius: 999px; background: rgba(10,10,10,.42); backdrop-filter: blur(8px);
+    }
+    .shot-dot {
+      width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;
+      background: rgba(255,255,255,.5); cursor: pointer; transition: background-color .2s ease, width .2s ease;
+    }
+    .shot-dot:hover { background: rgba(255,255,255,.8); }
+    .shot-dot.is-active { width: 16px; background: #fff; }
+
+    /* Section separator */
+    .sep { display: flex; align-items: center; gap: 20px; }
+    .sep-line { height: 1px; flex: 1; background-color: var(--hairline); }
+    .sep-label {
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px;
+      font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; color: var(--label);
+    }
+
+    /* Feature cards */
+    .feat-card {
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column;
+      background-color: var(--card);
+    }
+    .feat-media {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 7px;
+      overflow: hidden; background-color: var(--skel);
+      display: grid; place-items: center;
+    }
+    .feat-media-label {
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px;
+      font-weight: 500; letter-spacing: -0.01em; color: var(--label);
+      background: var(--surface); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .feat-card-meta { padding: 14px 6px 8px; }
+    .feat-card-title { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; }
+    .feat-card-desc { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .feat-icon {
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 30px;
+      color: var(--accent); line-height: 1;
+    }
+
+    /* Showcase stage (palette) */
+    .feat-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px;
+      background-color: var(--skel); display: grid; place-items: center; overflow: hidden;
+    }
+    .palette-card {
+      display: flex; flex-direction: column; min-height: 92px; width: 100%; padding: 16px;
+      text-align: left; border: 0; border-radius: 12px; background-color: transparent;
+      cursor: pointer; appearance: none; font: inherit; color: inherit;
+      box-shadow: 0 0 0 1.5px transparent; transition: box-shadow .15s ease, background-color .15s ease, transform .12s ease;
+    }
+    .palette-card:hover { background-color: var(--hover); }
+    .palette-card.is-active { background-color: var(--active); box-shadow: 0 0 0 1.5px var(--ring); }
+    .palette-card:active { transform: scale(.985); }
+    .palette-card-foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .palette-kbds { display: inline-flex; align-items: center; gap: 5px; }
+    .palette-kbd {
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500;
+      letter-spacing: -0.01em; line-height: 1; color: var(--kbd-ink); background: var(--kbd-bg);
+      padding: 4px 8px; border-radius: 7px;
+    }
+    .palette-kbd-sep { font-size: 11px; color: var(--label); }
+
+    /* Agent / selectable list */
+    .agent-item {
+      display: flex; gap: 10px; width: 100%; text-align: left; padding: 9px 11px;
+      border: 0; border-radius: 10px; background-color: transparent; cursor: pointer;
+      appearance: none; font: inherit; color: inherit;
+      transition: background-color .15s ease, box-shadow .15s ease;
+    }
+    .agent-item:hover { background-color: var(--agent-hover); }
+    .agent-item.is-active { background-color: var(--agent-active); box-shadow: 0 1px 2px var(--agent-shadow); }
+    .agent-dot { flex-shrink: 0; width: 5px; height: 5px; margin-top: 7px; border-radius: 999px; background: var(--dot); transition: background-color .15s ease; }
+    .agent-item.is-active .agent-dot { background: var(--ink); }
+    .agent-item-text { display: flex; flex-direction: column; gap: 2px; }
+    .agent-item-title { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
+    .agent-item-desc { display: none; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .agent-item.is-active .agent-item-desc { display: block; }
+
+    /* Mock visuals */
+    .mock-overview {
+      position: absolute; inset: 10% 12%; display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface);
+    }
+    .mock-window { min-height: 80px; border: 1px solid var(--border); background: var(--panel); border-radius: 4px; }
+    .mock-window.active { border: 2px solid var(--accent); }
+    .mock-window::before { content: ""; display: block; height: 14px; border-bottom: 1px solid var(--border); background: var(--chip); }
+    .mock-window::after { content: ""; display: block; width: 45%; height: 6px; margin: 22px auto; background: var(--muted); box-shadow: 0 14px 0 var(--label); }
+    .mock-launcher {
+      position: absolute; inset: 18% 22%; border: 1px solid var(--border); border-radius: 11px;
+      background: var(--surface); padding: 16px;
+    }
+    .mock-search {
+      height: 38px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 7px;
+      color: var(--muted); font: 14px "JetBrains Mono", ui-monospace, monospace;
+    }
+    .mock-result { display: flex; align-items: center; gap: 12px; padding: 13px 6px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .mock-result strong { color: var(--ink); }
+    .mock-result b { width: 26px; height: 26px; display: grid; place-items: center; background: var(--chip); color: var(--accent); border-radius: 6px; font-weight: 600; }
+    .mock-arch {
+      position: absolute; inset: 12% 14%; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 18px;
+    }
+    .mock-arch-box {
+      display: inline-flex; min-width: 180px; justify-content: center; padding: 12px 22px;
+      border: 1px solid var(--accent); color: var(--accent); border-radius: 8px;
+      font: 600 14px "JetBrains Mono", ui-monospace, monospace;
+    }
+    .mock-arch-arrow { color: var(--label); font-size: 12px; }
+    .mock-arch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+    .mock-arch-grid span { padding: 9px 4px; border: 1px solid var(--border); color: var(--muted); font: 11px "JetBrains Mono", ui-monospace, monospace; text-align: center; border-radius: 5px; }
+
+    /* Footer */
+    .footer-h { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--label); }
+    .footer-link { font-size: 13px; line-height: 1.2; color: var(--muted); transition: color .15s ease; }
+    .footer-link:hover { color: var(--ink); }
+    .footer-social { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--chip); color: var(--kbd-ink); transition: background-color .15s ease, color .15s ease; }
+    .footer-social:hover { background: var(--chip-hover); color: var(--ink); }
+    .footer-social svg { width: 15px; height: 15px; }
+
+    /* Theme switch */
+    .theme-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--chip); }
+    .theme-opt { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: var(--kbd-ink); cursor: pointer; appearance: none; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+    .theme-opt:hover { color: var(--ink); }
+    .theme-opt svg { width: 15px; height: 15px; }
+    html:not(.dark) .theme-opt[data-theme="light"], html.dark .theme-opt[data-theme="dark"] { background: var(--switch-active); color: var(--ink); box-shadow: 0 1px 2px var(--agent-shadow), 0 0 0 1px var(--border); }
+
+    /* Code block */
+    .code {
+      margin: 0; padding: 16px; overflow: auto; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--panel); color: var(--accent); font: 13px/1.7 "JetBrains Mono", ui-monospace, monospace;
+      text-align: left;
+    }
+
+    /* fade-in */
+    .fade { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    .fade.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .fade { transition: opacity .2s ease; transform: none; } .fade.show { transform: none; } }
+
+    @media (max-width: 640px) {
+      .mark { width: 72px; height: 72px; font-size: 30px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="px-6 py-20 sm:py-28">
+    <!-- Hero -->
+    <div class="mx-auto flex max-w-[640px] flex-col items-start fade">
+      <span class="mark select-none" aria-hidden="true">S</span>
+      <h1 class="mt-5 text-[32px] font-medium leading-[2] text-ink" data-i18n="brand.name">Sumika Shell</h1>
+      <p class="mt-1 text-[16px] font-normal leading-[1.2] text-muted" data-i18n="hero.tagline">Your desktop, your home.</p>
+      <p class="mt-8 max-w-[520px] text-[16px] font-normal leading-[1.4] text-muted" data-i18n="hero.copy">A ready-to-use, keyboard-first desktop for Hyprland. Start with a calm workspace, then add the tools that fit your workflow.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-2">
+        <a class="btn-ink" href="#install" data-i18n="hero.install">Get started</a>
+        <a class="btn-chip" href="https://github.com/iamcheyan/oh-my-desktop" target="_blank" rel="noopener" data-i18n="hero.github">View on GitHub
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+        </a>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span>Wayland</span><span>·</span><span>Hyprland</span><span>·</span><span>Quickshell</span><span>·</span><span>Linux</span>
+      </div>
+    </div>
+
+    <!-- Screenshot carousel -->
+    <div class="mx-auto mt-16 w-full max-w-6xl sm:mt-20 fade">
+      <div class="shot" id="shot" role="region" aria-roledescription="carousel" aria-label="Sumika screenshots">
+        <div class="shot-track">
+          <div class="shot-slide is-active" aria-label="Desktop overview">
+            <div class="mock-overview" aria-hidden="true"><div class="mock-window active"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div></div>
+          </div>
+          <div class="shot-slide" aria-label="Launcher">
+            <div class="mock-launcher" aria-hidden="true">
+              <div class="mock-search">⌕ &nbsp; git status</div>
+              <div class="mock-result"><b>›</b><span><strong>Terminal command</strong><br>Run in a new workspace</span></div>
+              <div class="mock-result"><b>□</b><span><strong>Files</strong><br>Open application</span></div>
+              <div class="mock-result"><b>◈</b><span><strong>Window search</strong><br>Find an open window</span></div>
+            </div>
+          </div>
+          <div class="shot-slide" aria-label="Modules">
+            <div class="mock-arch" aria-hidden="true">
+              <div class="mock-arch-box">Sumika Core</div>
+              <div class="mock-arch-arrow">↓ Extension API · Services · Actions</div>
+              <div class="mock-arch-grid"><span>Overview</span><span>Topbar</span><span>Workspace</span><span>Clock</span><span>Power</span><span>Voice</span><span>Screenshot</span><span>Clipboard</span><span>Windows VM</span><span>Community</span></div>
+            </div>
+          </div>
+        </div>
+        <button class="shot-nav shot-prev" id="shot-prev" type="button" aria-label="Previous screenshot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+        </button>
+        <button class="shot-nav shot-next" id="shot-next" type="button" aria-label="Next screenshot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <div class="shot-dots" id="shot-dots" aria-label="Choose screenshot">
+          <button type="button" class="shot-dot is-active" aria-label="Show screenshot 1"></button>
+          <button type="button" class="shot-dot" aria-label="Show screenshot 2"></button>
+          <button type="button" class="shot-dot" aria-label="Show screenshot 3"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separator: why Sumika -->
+    <div class="mx-auto mt-24 max-w-[960px] sm:mt-32 fade">
+      <div class="sep"><span class="sep-line"></span><span class="sep-label" data-i18n="sep.why">why Sumika</span><span class="sep-line"></span></div>
+    </div>
+
+    <!-- Feature 01: Overview -->
+    <section id="overview" class="mx-auto mt-24 max-w-[960px] sm:mt-32 fade">
+      <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[600px_1fr]">
+        <div class="order-2 lg:order-1">
+          <div class="rounded-[10px] p-2 bg-card">
+            <div class="feat-stage" aria-label="Overview">
+              <div class="mock-overview" aria-hidden="true"><div class="mock-window active"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div><div class="mock-window"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 flex flex-col justify-end">
+          <h2 class="text-[18px] font-medium leading-[1.25] tracking-tightish text-ink" data-i18n="overview.title">A better way to see your work.</h2>
+          <p class="mt-3 text-[13px] leading-[1.55] text-muted" data-i18n="overview.copy">The important windows are always one key away, without learning a complicated desktop.</p>
+          <h3 class="mt-6 text-[15px] font-medium text-ink" data-i18n="overview.heading">Overview that feels natural.</h3>
+          <p class="mt-2 text-[13px] leading-[1.55] text-muted" data-i18n="overview.body">Press Win to see workspaces and windows. Hold Win and press Tab to move through the current display. Search, focus and launch without leaving the flow.</p>
+          <ul class="mt-5 flex flex-col gap-2.5">
+            <li class="flex items-center gap-3"><span class="palette-kbd">Win</span><span class="text-[13px] text-muted" data-i18n="overview.key1">Open Overview</span></li>
+            <li class="flex items-center gap-3"><span class="palette-kbd">Win + Tab</span><span class="text-[13px] text-muted" data-i18n="overview.key2">Switch focus</span></li>
+            <li class="flex items-center gap-3"><span class="palette-kbd">Esc</span><span class="text-[13px] text-muted" data-i18n="overview.key3">Return to work</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 02: Modules (8-card grid) -->
+    <section id="modules" class="mx-auto mt-32 max-w-[960px] sm:mt-40 fade">
+      <div class="max-w-[640px]">
+        <h2 class="text-[18px] font-medium leading-[1.25] tracking-tightish text-ink" data-i18n="modules.title">Add the tools you actually need.</h2>
+        <p class="mt-3 text-[13px] leading-[1.55] text-muted" data-i18n="modules.copy">Sumika keeps the core calm and lets useful capabilities arrive as independent modules.</p>
+      </div>
+      <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-icon">◌</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="module.voice.title">Voice Input</p><p class="feat-card-desc" data-i18n="module.voice.copy">Speak naturally and send the result to the application in focus.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-icon">⌗</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="module.shot.title">Screenshot</p><p class="feat-card-desc" data-i18n="module.shot.copy">Capture the current display quickly, or freeze a region for editing.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-icon">▣</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="module.clip.title">Clipboard</p><p class="feat-card-desc" data-i18n="module.clip.copy">Keep useful history close, including image-to-file-path pasting.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-icon">▱</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="module.vm.title">Windows VM</p><p class="feat-card-desc" data-i18n="module.vm.copy">Launch a Windows virtual machine when a workflow needs it.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-icon">✦</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="module.theme.title">Themes</p><p class="feat-card-desc" data-i18n="module.theme.copy">Change the look of the shell and supported applications together.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-icon">≡</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="module.more.title">More modules</p><p class="feat-card-desc" data-i18n="module.more.copy">Notifications, media, lockscreen and community extensions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 03: Ready (2×2 bento) -->
+    <section id="ready" class="mx-auto mt-32 max-w-[960px] sm:mt-40 fade">
+      <div class="max-w-[640px]">
+        <h2 class="text-[18px] font-medium leading-[1.25] tracking-tightish text-ink" data-i18n="ready.title">Ready from the first boot.</h2>
+        <p class="mt-3 text-[13px] leading-[1.55] text-muted" data-i18n="ready.copy">The everyday desktop is already assembled. Install it once and start working.</p>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-media-label" data-i18n="ready.item1.title">Complete topbar</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="ready.item1.title">Complete topbar</p><p class="feat-card-desc" data-i18n="ready.item1.copy">Network, audio, display, power and time in one place.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-media-label" data-i18n="ready.item2.title">Multi-display aware</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="ready.item2.title">Multi-display aware</p><p class="feat-card-desc" data-i18n="ready.item2.copy">Workspaces stay clear across every connected display.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-media-label" data-i18n="ready.item3.title">Keyboard first</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="ready.item3.title">Keyboard first</p><p class="feat-card-desc" data-i18n="ready.item3.copy">Fast actions without hunting through menus.</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-media"><span class="feat-media-label" data-i18n="ready.item4.title">Theme ready</span></div>
+          <div class="feat-card-meta"><p class="feat-card-title" data-i18n="ready.item4.title">Theme ready</p><p class="feat-card-desc" data-i18n="ready.item4.copy">One accent color across the desktop and its tools.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 04: Launcher (palette stage + selector) -->
+    <section id="launcher" class="mx-auto mt-32 max-w-[960px] sm:mt-40 fade">
+      <div class="mx-auto max-w-[620px] text-center">
+        <h2 class="text-[18px] font-medium leading-[1.25] tracking-tightish text-ink" data-i18n="launcher.title">Open anything. Stay focused.</h2>
+        <p class="mt-3 text-[13px] leading-[1.55] text-muted" data-i18n="launcher.copy">A fast launcher for applications, commands and the next place you need to be.</p>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-stretch">
+        <div class="feat-stage" id="launcher-stage" aria-label="Launcher preview">
+          <div class="mock-launcher" aria-hidden="true">
+            <div class="mock-search" id="launcher-search">⌕ &nbsp; git status</div>
+            <div class="mock-result"><b>›</b><span><strong>Terminal command</strong><br>Run in a new workspace</span></div>
+            <div class="mock-result"><b>□</b><span><strong>Files</strong><br>Open application</span></div>
+            <div class="mock-result"><b>◈</b><span><strong>Window search</strong><br>Find an open window</span></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3" role="tablist" aria-label="Launcher actions">
+          <button type="button" role="tab" class="palette-card is-active" aria-selected="true" data-search="⌕ &nbsp; git status">
+            <div class="palette-card-foot" style="margin-top:0;padding-top:0">
+              <div><p class="feat-card-title" data-i18n="launcher.action1.title">Terminal command</p><p class="feat-card-desc" data-i18n="launcher.action1.copy">Run shell commands in a new workspace.</p></div>
+              <span class="palette-kbds"><span class="palette-kbd">Win</span><span class="palette-kbd-sep">+</span><span class="palette-kbd">Space</span></span>
+            </div>
+          </button>
+          <button type="button" role="tab" class="palette-card" aria-selected="false" data-search="⌕ &nbsp; files">
+            <div class="palette-card-foot" style="margin-top:0;padding-top:0">
+              <div><p class="feat-card-title" data-i18n="launcher.action2.title">Applications</p><p class="feat-card-desc" data-i18n="launcher.action2.copy">Find and launch any installed application.</p></div>
+              <span class="palette-kbds"><span class="palette-kbd">Enter</span></span>
+            </div>
+          </button>
+          <button type="button" role="tab" class="palette-card" aria-selected="false" data-search="⌕ &nbsp; window">
+            <div class="palette-card-foot" style="margin-top:0;padding-top:0">
+              <div><p class="feat-card-title" data-i18n="launcher.action3.title">Window search</p><p class="feat-card-desc" data-i18n="launcher.action3.copy">Jump to any open window across workspaces.</p></div>
+              <span class="palette-kbds"><span class="palette-kbd">Tab</span></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 05: Architecture (selectable list) -->
+    <section id="architecture" class="mx-auto mt-32 max-w-[960px] sm:mt-40 fade">
+      <div class="rounded-[14px] p-4 md:p-8 bg-panel">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.3fr] md:items-center md:gap-10">
+          <div>
+            <h2 class="text-[18px] font-medium leading-[1.25] tracking-tightish text-ink" data-i18n="arch.title">A small core. Room to grow.</h2>
+            <p class="mt-3 text-[13px] leading-[1.55] text-muted" data-i18n="arch.copy">Core owns the desktop runtime and public services. Modules own the features.</p>
+            <ul class="mt-6 flex flex-col gap-1" role="tablist" aria-label="Architecture">
+              <li><button type="button" role="tab" class="agent-item is-active" aria-selected="true" data-label="Sumika Core"><span class="agent-dot"></span><span class="agent-item-text"><span class="agent-item-title" data-i18n="arch.core.title">Sumika Core</span><span class="agent-item-desc" data-i18n="arch.core.copy">Desktop runtime and public services.</span></span></button></li>
+              <li><button type="button" role="tab" class="agent-item" aria-selected="false" data-label="Extension API"><span class="agent-dot"></span><span class="agent-item-text"><span class="agent-item-title" data-i18n="arch.api.title">Extension API</span><span class="agent-item-desc" data-i18n="arch.api.copy">Services, actions and the module contract.</span></span></button></li>
+              <li><button type="button" role="tab" class="agent-item" aria-selected="false" data-label="Modules"><span class="agent-dot"></span><span class="agent-item-text"><span class="agent-item-title" data-i18n="arch.modules.title">Modules</span><span class="agent-item-desc" data-i18n="arch.modules.copy">Independent features that arrive on demand.</span></span></button></li>
+              <li><button type="button" role="tab" class="agent-item" aria-selected="false" data-label="Community"><span class="agent-dot"></span><span class="agent-item-text"><span class="agent-item-title" data-i18n="arch.community.title">Community</span><span class="agent-item-desc" data-i18n="arch.community.copy">Shared extensions and contributed modules.</span></span></button></li>
+            </ul>
+          </div>
+          <div class="feat-stage" id="arch-stage" aria-label="Architecture diagram">
+            <div class="mock-arch" aria-hidden="true">
+              <div class="mock-arch-box" id="arch-box-label">Sumika Core</div>
+              <div class="mock-arch-arrow">↓ Extension API · Services · Actions</div>
+              <div class="mock-arch-grid" id="arch-grid"><span>Overview</span><span>Topbar</span><span>Workspace</span><span>Clock</span><span>Power</span><span>Voice</span><span>Screenshot</span><span>Clipboard</span><span>Windows VM</span><span>Community</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install CTA -->
+    <section id="install" class="mx-auto mt-32 max-w-[960px] text-center sm:mt-40 fade">
+      <h2 class="text-[26px] font-medium leading-[1.2] tracking-tightish text-ink" data-i18n="install.title">Start with Sumika.</h2>
+      <p class="mt-3 text-[14px] leading-[1.55] text-muted" data-i18n="install.copy">A simple installation for a complete Hyprland desktop.</p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a class="btn-ink" href="https://github.com/iamcheyan/oh-my-desktop" target="_blank" rel="noopener" data-i18n="install.github">Open repository</a>
+        <a class="btn-chip" href="#modules" data-i18n="install.modules">Explore modules</a>
+      </div>
+      <div class="mt-10 mx-auto max-w-[640px] text-left">
+        <pre class="code">git clone https://github.com/iamcheyan/oh-my-desktop.git
+cd oh-my-desktop
+./Init.sh</pre>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <h3 class="footer-h" data-i18n="install.requirements">Requirements</h3>
+            <ul class="mt-4 flex flex-col gap-2.5 text-[13px] text-muted">
+              <li>Wayland session</li>
+              <li>Hyprland</li>
+              <li>Quickshell</li>
+              <li>Linux system with user services</li>
+            </ul>
+          </div>
+          <p class="text-[13px] leading-[1.55] text-muted" data-i18n="install.note">Your configuration remains yours: Sumika provides a starting point, not a locked-in workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separator: about -->
+    <div class="mx-auto mt-24 max-w-[960px] sm:mt-32 fade">
+      <div class="sep"><span class="sep-line"></span><span class="sep-label" data-i18n="sep.about">about</span><span class="sep-line"></span></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mx-auto mt-12 max-w-[960px] fade">
+      <div class="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.4fr_0.9fr_1fr_0.9fr_1.3fr]">
+        <div class="col-span-2 lg:col-span-1">
+          <span class="mark select-none" style="width:40px;height:40px;font-size:17px;border-radius:10px;border-width:2px;" aria-hidden="true">S</span>
+          <p class="mt-4 max-w-[240px] text-[13px] leading-[1.55] text-muted" data-i18n="footer.tagline">Your desktop, your home.</p>
+          <div class="mt-5 flex items-center gap-2.5">
+            <a class="footer-social" href="https://github.com/iamcheyan/oh-my-desktop" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path></svg>
+            </a>
+            <a class="footer-social" href="mailto:hello@sumika.sh" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Product">
+          <h3 class="footer-h" data-i18n="footer.product">Product</h3>
+          <ul class="mt-4 flex flex-col gap-2.5">
+            <li><a class="footer-link" href="#overview" data-i18n="nav.overview">Overview</a></li>
+            <li><a class="footer-link" href="#launcher" data-i18n="nav.launcher">Launcher</a></li>
+            <li><a class="footer-link" href="#modules" data-i18n="nav.modules">Modules</a></li>
+            <li><a class="footer-link" href="#install" data-i18n="nav.install">Install</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Resources">
+          <h3 class="footer-h" data-i18n="footer.resources">Resources</h3>
+          <ul class="mt-4 flex flex-col gap-2.5">
+            <li><a class="footer-link" href="#architecture" data-i18n="footer.docs">Architecture</a></li>
+            <li><a class="footer-link" href="#ready" data-i18n="ready.title">Ready from the first boot.</a></li>
+            <li><a class="footer-link" href="https://github.com/iamcheyan/oh-my-desktop" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Community">
+          <h3 class="footer-h" data-i18n="footer.community">Community</h3>
+          <ul class="mt-4 flex flex-col gap-2.5">
+            <li><a class="footer-link" href="https://github.com/iamcheyan/oh-my-desktop" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a class="footer-link" href="mailto:hello@sumika.sh">Email</a></li>
+          </ul>
+        </nav>
+        <div class="col-span-2 lg:col-span-1">
+          <h3 class="footer-h" data-i18n="footer.lang">Language</h3>
+          <p class="mt-4 text-[13px] leading-[1.55] text-muted" data-i18n="footer.langcopy">Switch the site language.</p>
+          <div class="mt-4"><button type="button" class="btn-chip" id="langButton" aria-label="Change language">中文</button></div>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col items-start gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between" style="border-color: var(--border);">
+        <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">© 2026 Sumika Shell · <span data-i18n="footer.tagline">Your desktop, your home.</span></p>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt" data-theme="light" aria-label="Light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+          <button type="button" class="theme-opt" data-theme="dark" aria-label="Dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        brand:{name:'Sumika Shell'},
+        hero:{tagline:'Your desktop, your home.',copy:'A ready-to-use, keyboard-first desktop for Hyprland. Start with a calm workspace, then add the tools that fit your workflow.',install:'Get started',github:'View on GitHub'},
+        sep:{why:'why Sumika',about:'about'},
+        nav:{overview:'Overview',launcher:'Launcher',modules:'Modules',install:'Install'},
+        overview:{title:'A better way to see your work.',copy:'The important windows are always one key away, without learning a complicated desktop.',heading:'Overview that feels natural.',body:'Press Win to see workspaces and windows. Hold Win and press Tab to move through the current display. Search, focus and launch without leaving the flow.',key1:'Open Overview',key2:'Switch focus',key3:'Return to work'},
+        modules:{title:'Add the tools you actually need.',copy:'Sumika keeps the core calm and lets useful capabilities arrive as independent modules.'},
+        module:{voice:{title:'Voice Input',copy:'Speak naturally and send the result to the application in focus.'},shot:{title:'Screenshot',copy:'Capture the current display quickly, or freeze a region for editing.'},clip:{title:'Clipboard',copy:'Keep useful history close, including image-to-file-path pasting.'},vm:{title:'Windows VM',copy:'Launch a Windows virtual machine when a workflow needs it.'},theme:{title:'Themes',copy:'Change the look of the shell and supported applications together.'},more:{title:'More modules',copy:'Notifications, media, lockscreen and community extensions.'}},
+        ready:{title:'Ready from the first boot.',copy:'The everyday desktop is already assembled. Install it once and start working.',item1:{title:'Complete topbar',copy:'Network, audio, display, power and time in one place.'},item2:{title:'Multi-display aware',copy:'Workspaces stay clear across every connected display.'},item3:{title:'Keyboard first',copy:'Fast actions without hunting through menus.'},item4:{title:'Theme ready',copy:'One accent color across the desktop and its tools.'}},
+        launcher:{title:'Open anything. Stay focused.',copy:'A fast launcher for applications, commands and the next place you need to be.',action1:{title:'Terminal command',copy:'Run shell commands in a new workspace.'},action2:{title:'Applications',copy:'Find and launch any installed application.'},action3:{title:'Window search',copy:'Jump to any open window across workspaces.'}},
+        arch:{title:'A small core. Room to grow.',copy:'Core owns the desktop runtime and public services. Modules own the features.',core:{title:'Sumika Core',copy:'Desktop runtime and public services.'},api:{title:'Extension API',copy:'Services, actions and the module contract.'},modules:{title:'Modules',copy:'Independent features that arrive on demand.'},community:{title:'Community',copy:'Shared extensions and contributed modules.'}},
+        install:{title:'Start with Sumika.',copy:'A simple installation for a complete Hyprland desktop.',github:'Open repository',modules:'Explore modules',requirements:'Requirements',note:'Your configuration remains yours: Sumika provides a starting point, not a locked-in workflow.'},
+        footer:{tagline:'Your desktop, your home.',product:'Product',resources:'Resources',community:'Community',docs:'Architecture',lang:'Language',langcopy:'Switch the site language.'}
+      },
+      zh: {
+        brand:{name:'Sumika Shell'},
+        hero:{tagline:'你的桌面，你的居所。',copy:'开箱即用、键盘优先的 Hyprland 桌面环境。先获得平静可靠的工作区，再按需加入适合你的工具。',install:'开始使用',github:'查看 GitHub'},
+        sep:{why:'为什么选择 Sumika',about:'关于'},
+        nav:{overview:'Overview',launcher:'启动器',modules:'模块',install:'安装'},
+        overview:{title:'更简单地看见你的工作。',copy:'重要的窗口永远只差一个按键，不需要学习复杂的桌面操作。',heading:'自然易懂的 Overview。',body:'按下 Win 查看工作区和窗口。按住 Win 再按 Tab，在当前显示器中快速切换。搜索、聚焦和启动都不需要离开当前流程。',key1:'打开 Overview',key2:'切换焦点',key3:'回到工作'},
+        modules:{title:'只添加你真正需要的工具。',copy:'Sumika 保持核心简洁，让实用能力以独立模块的形式加入。'},
+        module:{voice:{title:'语音输入',copy:'自然说话，并把识别结果发送到当前应用。'},shot:{title:'截图工具',copy:'快速截取当前显示器，也可以冻结区域进行编辑。'},clip:{title:'剪贴板',copy:'随时访问历史内容，支持图片转换为文件路径。'},vm:{title:'Windows 虚拟机',copy:'需要 Windows 工作流时，快速启动虚拟机。'},theme:{title:'主题管理',copy:'统一切换桌面和支持应用的视觉风格。'},more:{title:'更多模块',copy:'通知、媒体、锁屏和社区扩展。'}},
+        ready:{title:'第一次启动就能使用。',copy:'日常桌面已经准备好。安装一次，立即开始工作。',item1:{title:'完整顶栏',copy:'网络、音频、显示器、电源和时间集中在一个位置。'},item2:{title:'多显示器支持',copy:'在所有连接的显示器之间清晰管理工作区。'},item3:{title:'键盘优先',copy:'无需在菜单中寻找，快捷完成常用操作。'},item4:{title:'主题支持',copy:'桌面和支持的应用统一使用主题强调色。'}},
+        launcher:{title:'打开任何东西，保持专注。',copy:'快速搜索应用、执行命令，并直接前往下一个工作位置。',action1:{title:'终端命令',copy:'在新的工作区中运行 shell 命令。'},action2:{title:'应用程序',copy:'查找并启动任何已安装的应用。'},action3:{title:'窗口搜索',copy:'跳转到任意工作区中的已打开窗口。'}},
+        arch:{title:'保持核心小巧，持续扩展。',copy:'核心负责桌面运行时和公共服务，模块负责具体功能。',core:{title:'Sumika 核心',copy:'桌面运行时和公共服务。'},api:{title:'扩展 API',copy:'服务、操作和模块契约。'},modules:{title:'模块',copy:'按需加入的独立功能。'},community:{title:'社区',copy:'共享扩展和贡献的模块。'}},
+        install:{title:'从 Sumika 开始。',copy:'为完整 Hyprland 桌面准备的简单安装方式。',github:'打开仓库',modules:'浏览模块',requirements:'系统要求',note:'配置始终属于你。Sumika 提供起点，不会锁定你的工作方式。'},
+        footer:{tagline:'你的桌面，你的居所。',product:'产品',resources:'资源',community:'社区',docs:'架构',lang:'语言',langcopy:'切换网站语言。'}
+      },
+      ja: {
+        brand:{name:'Sumika Shell'},
+        hero:{tagline:'あなたのデスクトップ、あなたの居場所。',copy:'Hyprland のための、すぐ使えるキーボード中心のデスクトップ。落ち着いたワークスペースから始め、必要なツールを追加できます。',install:'始める',github:'GitHubを見る'},
+        sep:{why:'Sumika の理由',about:'について'},
+        nav:{overview:'Overview',launcher:'ランチャー',modules:'モジュール',install:'インストール'},
+        overview:{title:'仕事を、もっと分かりやすく。',copy:'複雑なデスクトップ操作を覚えなくても、大切なウィンドウへすぐにアクセスできます。',heading:'自然に使える Overview。',body:'Win でワークスペースとウィンドウを表示。Win を押しながら Tab で現在のディスプレイを切り替えます。流れを止めずに検索、フォーカス、起動できます。',key1:'Overviewを開く',key2:'フォーカスを切り替える',key3:'作業に戻る'},
+        modules:{title:'必要なツールだけを追加。',copy:'Sumika はコアを静かに保ち、機能を独立したモジュールとして追加します。'},
+        module:{voice:{title:'音声入力',copy:'自然に話し、認識結果を現在のアプリへ送信。'},shot:{title:'スクリーンショット',copy:'現在のディスプレイを素早く撮影し、範囲を編集。'},clip:{title:'クリップボード',copy:'履歴にすぐアクセス。画像をファイルパスとして貼り付け可能。'},vm:{title:'Windows VM',copy:'Windows が必要な作業のために仮想マシンを起動。'},theme:{title:'テーマ',copy:'デスクトップと対応アプリの見た目をまとめて変更。'},more:{title:'その他のモジュール',copy:'通知、メディア、ロックスクリーン、コミュニティ拡張。'}},
+        ready:{title:'最初の起動から使える。',copy:'毎日のデスクトップはすでに組み立て済み。一度インストールすれば作業を始められます。',item1:{title:'完成されたトップバー',copy:'ネットワーク、音声、ディスプレイ、電源、時刻を一か所に。'},item2:{title:'マルチディスプレイ対応',copy:'接続されたすべての画面でワークスペースを整理。'},item3:{title:'キーボード中心',copy:'メニューを探さず、よく使う操作をすばやく実行。'},item4:{title:'テーマ対応',copy:'デスクトップと対応アプリのアクセント色を統一。'}},
+        launcher:{title:'何でも開いて、集中を保つ。',copy:'アプリ、コマンド、次の作業場所を素早く見つけるランチャー。',action1:{title:'ターミナルコマンド',copy:'新しいワークスペースでシェルコマンドを実行。'},action2:{title:'アプリケーション',copy:'インストール済みのアプリを検索して起動。'},action3:{title:'ウィンドウ検索',copy:'ワークスペースをまたいで開いているウィンドウへ移動。'}},
+        arch:{title:'小さなコア、広がる可能性。',copy:'コアはランタイムと共通サービスを担当し、モジュールが機能を担当します。',core:{title:'Sumika コア',copy:'デスクトップランタイムと共通サービス。'},api:{title:'拡張 API',copy:'サービス、アクション、モジュール契約。'},modules:{title:'モジュール',copy:'必要に応じて追加される独立機能。'},community:{title:'コミュニティ',copy:'共有拡張と貢献されたモジュール。'}},
+        install:{title:'Sumika を始める。',copy:'完全な Hyprland デスクトップのためのシンプルなインストール。',github:'リポジトリを開く',modules:'モジュールを見る',requirements:'必要環境',note:'設定はあなたのもの。Sumika は出発点を提供し、ワークフローを縛りません。'},
+        footer:{tagline:'あなたのデスクトップ、あなたの居場所。',product:'プロダクト',resources:'リソース',community:'コミュニティ',docs:'アーキテクチャ',lang:'言語',langcopy:'サイトの言語を切り替えます。'}
+      }
+    };
+    let language = localStorage.getItem('sumika-language') || 'en';
+    function get(obj, path) { return path.split('.').reduce((v, k) => v && v[k], obj); }
+    function renderLanguage() {
+      const dict = translations[language];
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-i18n]').forEach(el => { const value = get(dict, el.dataset.i18n); if (value) el.textContent = value; });
+      document.getElementById('langButton').textContent = language === 'en' ? '中文' : language === 'zh' ? '日本語' : 'EN';
+    }
+    document.getElementById('langButton').addEventListener('click', () => { language = language === 'en' ? 'zh' : language === 'zh' ? 'ja' : 'en'; localStorage.setItem('sumika-language', language); renderLanguage(); });
+
+    // Theme switch
+    function setTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      localStorage.setItem('sumika-theme', t);
+    }
+    document.querySelectorAll('.theme-opt').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+    (function(){ const saved = localStorage.getItem('sumika-theme'); if (saved) setTheme(saved); })();
+
+    // Screenshot carousel
+    (function(){
+      const track = document.querySelector('.shot-track');
+      const slides = track ? track.querySelectorAll('.shot-slide') : [];
+      const dots = document.querySelectorAll('.shot-dot');
+      let i = 0;
+      function go(n){
+        if(!slides.length) return;
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s,idx)=>s.classList.toggle('is-active', idx===i));
+        dots.forEach((d,idx)=>d.classList.toggle('is-active', idx===i));
+      }
+      document.getElementById('shot-prev').addEventListener('click',()=>go(i-1));
+      document.getElementById('shot-next').addEventListener('click',()=>go(i+1));
+      dots.forEach((d,idx)=>d.addEventListener('click',()=>go(idx)));
+      let timer = setInterval(()=>go(i+1), 5000);
+      const shot = document.getElementById('shot');
+      shot.addEventListener('mouseenter',()=>clearInterval(timer));
+      shot.addEventListener('mouseleave',()=>{ timer = setInterval(()=>go(i+1), 5000); });
+    })();
+
+    // Launcher selector
+    (function(){
+      const cards = document.querySelectorAll('#launcher .palette-card');
+      const search = document.getElementById('launcher-search');
+      cards.forEach(c => c.addEventListener('click',()=>{
+        cards.forEach(x=>{x.classList.remove('is-active');x.setAttribute('aria-selected','false');});
+        c.classList.add('is-active'); c.setAttribute('aria-selected','true');
+        if(search && c.dataset.search) search.textContent = c.dataset.search;
+      }));
+    })();
+
+    // Architecture selector
+    (function(){
+      const items = document.querySelectorAll('#architecture .agent-item');
+      const box = document.getElementById('arch-box-label');
+      const labelMap = {'Sumika Core':'Sumika Core','Extension API':'Extension API','Modules':'Modules','Community':'Community'};
+      items.forEach(it => it.addEventListener('click',()=>{
+        items.forEach(x=>{x.classList.remove('is-active');x.setAttribute('aria-selected','false');});
+        it.classList.add('is-active'); it.setAttribute('aria-selected','true');
+        if(box && it.dataset.label) box.textContent = it.dataset.label;
+      }));
+    })();
+
+    // Fade-in observer
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('show')), { threshold: .12 });
+    document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+    renderLanguage();
+  </script>
+</body>
+</html>
